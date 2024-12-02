@@ -1,6 +1,10 @@
-## Preparation
+# Preparation
 
-### Recommanded environments with version tested:
+## Sequencing
+
+In wheat, it is proved that a resequencing volume of ~2Gbp per line is sufficient for the population, such as RILs and DHs, whereas the parents are needed to be sequenced at least 90Gbp per sample.
+
+## Recommanded environments with version tested:
 
 + Linux system with 64 bit CPU
 + Bcftools v1.11
@@ -25,11 +29,11 @@
 
 The softwares above should be added into the PATH of the user setting to make sure that they can be correctly executed.
 
-### Input file format
+## Input file format
 
 Example files are shown in `ExampleFiles/`. Details are listed below.
 
-#### Chromosome length file (`ExampleFiles/ChrLen.txt`)
+### Chromosome length file (`ExampleFiles/ChrLen.txt`)
 
 A tab-splited text file that contains the length of each involved chromosomes. The unit of chromosome length is basepairs.
 
@@ -40,7 +44,7 @@ chr1A	594102056
 chr1B	689851870
 ```
 
-#### Variant call format files (VCF or BCF files, `ExampleFiles/vcfs`)
+### Variant call format files (VCF or BCF files, `ExampleFiles/vcfs`)
 
 The variant call format files of the whole population (along with the parents) should be put into one folder (symbolic links are also acceptable) and be split into separate files by the chromosomes. The file name of those separate VCF/BCF files should be following the format `<CHRID>.bcf.gz`. If you already have one VCF/BCF file that contains variants on more than one chromosomes, symbolic links can also be used to create the illusion that files have already been split by chromosomes (although this may result in some performance loss).
 
@@ -58,7 +62,7 @@ ExampleFiles/vcfs
 ┗━ chr1B.bcf.gz.csi
 ```
 
-#### Binary Alignment Map (BAM) files (`ExampleFiles/bams`)
+### Binary Alignment Map (BAM) files (`ExampleFiles/bams`)
 
 Like VCF files, all BAM files also need to be placed in the same folder, and should also be separated by the chromosomes. The naming format of BAM files should be like `<SampleID>.<CHRID>.bam`, in which the `<SampleID>` should be consistent with the sample IDs in VCF (BCF) files, and the `<CHRID>` should be consistent with those in the `Chromosome length file`.
 
@@ -73,7 +77,7 @@ ExampleFiles/vcfs
 ┗━ RIL02.chr1B.bam.bai
 ```
 
-#### List of RIL-IDs (`ExampleFiles/RilList.txt`)
+### List of RIL-IDs (`ExampleFiles/RilList.txt`)
 
 An one-column text file that listed the IDs of involved RILs. Those IDs should be consistent with the sample IDs in VCF (BCF) files.
 
@@ -84,7 +88,7 @@ RIL01
 RIL02
 ```
 
-#### Phenotype data of RILs (`ExampleFiles/pheno.txt`)
+### Phenotype data of RILs (`ExampleFiles/pheno.txt`)
 
 To use the built-in QTL mapping module, phenotype data of RILs is needed. 
 
@@ -98,7 +102,7 @@ R01	9.765000000008106
 R02	9.825000000008103
 ```
 
-#### Configuration file (`ExampleFiles/config.json`)
+### Configuration file (`ExampleFiles/config.json`)
 
 An example of the file content is shown below. 
 
@@ -108,6 +112,8 @@ An example of the file content is shown below.
 - The value of `ResolutionInKb` decided the size of the genome window in the output results. Generally speaking, my personal suggestion is to set it to `500`.
 - The value of `ParentsName` should be a list object with two elements, which are the IDs of parents, respectively. They should be consistent with the sample IDs in VCF (BCF) files.
 - The other configuration items are the paths or file suffixes of those files introduced above, and would be omitted here.
+
+Please note that if relative addresses are used, the file path should be designed based on the working directory when executing lcQTH.
 
 ```json
 {
@@ -133,3 +139,47 @@ An example of the file content is shown below.
     ]
 }
 ```
+
+# Running
+
+## Initialize analysis project
+
+Pull the latest lcQTH copy from GitHub, then initialize analysis project with the configuration file.
+
+```bash
+git clone https://github.com/esctrionsit/lcQTH
+
+python3 lcQTH init --config=[path] # The [path] here represents the file path of the configuration file.
+```
+
+After initialize an analysis project, lcQTH would generate a new folder named `runtime` at the same folder of the lcQTH script. Those results would be written into here.
+
+## Execute analysis
+
+The whole analysis has been seperated into 9 steps. The functions of those steps are listed below:
+
+- Step 1: Identifying parental haplotypes
+- Step 2: Identificate CNV blocks in parents and offspring lines
+- Step 3: Identificate reads-covered regions (RCRs) in offspring lines
+- Step 4: Assign parental inheritance source to RCRs.
+- Step 5: Trace parental haplotypes in offspring lines
+- Step 6: Remove markers in regions that parents have the identical backgrounds and do filtering
+- Step 7: Plot parental haplotypes in the genome of offspring lines
+- Step 8: Build genetic map
+- Step 9: QTL mapping
+
+Those all 9 steps can be executed sequentially by running `python3 lcQTH.py run`.
+
+If you do not need the built-in module for QTL mapping, running to step 7 is already enough.
+
+- The plot parental haplotypes in the genome of offspring lines can be found in the folder `runtime/07.ChildInheritionPlot/InheritplotBySample/`, in which the `runtime/` folder can be found in the same path as `lcQTH.py`.
+- You can export the parental haplotype-based genotype data with the command `python3 lcQTH.py exporthmp --out=[path]`, in which the `[path]` would be the path of the exported hapmap file. It is recommended to name the exported file with `.hmp.txt` as the suffix.
+- lcQTH also supports to export the genotype data as an Excel workbook simpling by running `python3 lcQTH.py saveHmpXlsx --out=[path]`. It is recommended to name the exported file with `.xlsx` as the suffix.
+
+The result of QTL mapping can be found in the folder `runtime/10.QTLMapping/`
+
+### Manually execute the analysis steps
+
+To start the analysis from a certain step and continue until the last step, please run `python3 lcQTH.py run --from=[stepID]`, in which the `[stepID]` should be san integer that ranges from 1 to 9.
+
+To execute a certain step only, please run `python3 lcQTH.py run --step=[stepID]`, in which the `[stepID]` should be san integer that ranges from 1 to 9.
