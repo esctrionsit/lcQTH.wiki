@@ -35,13 +35,24 @@ Example files are shown in `ExampleFiles/`. Details are listed below.
 
 ### Chromosome length file (`ExampleFiles/ChrLen.txt`)
 
-A tab-splited text file that contains the length of each involved chromosomes. The unit of chromosome length is basepairs.
+A tab-splited text file that contains the length of each involved chromosome. The unit of chromosome length is basepairs.
 
 An example of the file content is shown below. The first column contains the name of chromosomes, and the second column is their length.
 
 ```plain
 chr1A	594102056
 chr1B	689851870
+```
+
+### Chromosome centromere position file (`ExampleFiles/CHRcent.txt`)
+
+A tab-splited text file that contains the position of the centromere of each involved chromosome. The unit of the position is mega-basepairs. This message would be used in plotting parental haplotypes in the genome of offspring lines.
+
+An example of the file content is shown below. The first column contains the name of chromosomes, and the second column the MB-based position of their centromeres.
+
+```plain
+chr1A	215
+chr1B	239
 ```
 
 ### Variant call format files (VCF or BCF files, `ExampleFiles/vcfs`)
@@ -77,6 +88,8 @@ ExampleFiles/vcfs
 ┗━ RIL02.chr1B.bam.bai
 ```
 
+Note: The .csi format of BAM indexing file is also accepted.
+
 ### List of RIL-IDs (`ExampleFiles/RilList.txt`)
 
 An one-column text file that listed the IDs of involved RILs. Those IDs should be consistent with the sample IDs in VCF (BCF) files.
@@ -98,8 +111,8 @@ An example of the file content is shown below. The first two lines are fixed, an
 <Phenotype>
 taxa	data
 Taxa	SL
-R01	9.765000000008106
-R02	9.825000000008103
+RIL01	9.765000000008106
+RIL02	9.825000000008103
 ```
 
 ### Configuration file (`ExampleFiles/config.json`)
@@ -118,6 +131,7 @@ Please note that if relative addresses are used, the file path should be designe
 ```json
 {
     "ChromosomeLengthFile": "ExampleFiles/ChrLen.txt",
+    "ChromosomeCentromereInMBFile": "ExampleFiles/CHRcent.txt",
     "BamFolder": "ExampleFiles/bams",
     "VcfFolder": "ExampleFiles/vcfs",
     "VcfFileSuffixes": ".bcf.gz",
@@ -130,7 +144,7 @@ Please note that if relative addresses are used, the file path should be designe
     "transmat_": [
         [0.9, 0.08, 0.02],
     	[0.15, 0.7, 0.15],
-    	[0.02, 0.08, 0.9],
+    	[0.02, 0.08, 0.9]
     ],
     "emissionprob_": [
         [0.9, 0.04, 0.04, 4e-05, 0.02],
