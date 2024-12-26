@@ -154,6 +154,8 @@ Please note that if relative addresses are used, the file path should be designe
 }
 ```
 
+> A recommanded value of `ResolutionInKb` for wheat is `500`.
+
 # Running
 
 ## Initialize analysis project
