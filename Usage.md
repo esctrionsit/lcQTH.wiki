@@ -163,10 +163,10 @@ Pull the latest lcQTH copy from GitHub, then initialize analysis project with th
 ```bash
 git clone https://github.com/esctrionsit/lcQTH
 
-python3 lcQTH init --config=[path] # The [path] here represents the file path of the configuration file.
+python3 lcQTH.py init --config=[path] # The [path] here represents the file path of the configuration file.
 
 
-# e.g. python3 lcQTH init --config=ExampleFiles/config.json
+# e.g. python3 lcQTH.py init --config=ExampleFiles/config.json
 ```
 
 After initialize an analysis project, lcQTH would generate a new folder named `runtime` at the same folder of the lcQTH script. Those results would be written into here.
