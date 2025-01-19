@@ -193,7 +193,7 @@ If you do not need the built-in module for QTL mapping, running to step 7 is alr
 
 - The plot parental haplotypes in the genome of offspring lines can be found in the folder `runtime/07.ChildInheritionPlot/InheritplotBySample/`, in which the `runtime/` folder can be found in the same path as `lcQTH.py`.
 - You can export the parental haplotype-based genotype data with the command `python3 lcQTH.py exporthmp --out=[path]`, in which the `[path]` would be the path of the exported hapmap file. It is recommended to name the exported file with `.hmp.txt` as the suffix.
-- lcQTH also supports to export the genotype data as an Excel workbook simpling by running `python3 lcQTH.py saveHmpXlsx --out=[path]`. It is recommended to name the exported file with `.xlsx` as the suffix.
+- lcQTH also supports to export the genotype data as an Excel workbook simpling by running `python3 lcQTH.py exportxlsx --out=[path]`. It is recommended to name the exported file with `.xlsx` as the suffix.
 
 The result of QTL mapping can be found in the folder `runtime/10.QTLMapping/`
 
